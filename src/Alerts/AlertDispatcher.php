@@ -1,10 +1,10 @@
 <?php
 
-namespace Abirhossain\LaravelQuerySentinel\Alerts;
+namespace Abirhossain\LaravelQueryWatchdog\Alerts;
 
-use Abirhossain\LaravelQuerySentinel\Alerts\Channels\LogAlertChannel;
-use Abirhossain\LaravelQuerySentinel\Alerts\Channels\MailAlertChannel;
-use Abirhossain\LaravelQuerySentinel\Alerts\Channels\SlackWebhookAlertChannel;
+use Abirhossain\LaravelQueryWatchdog\Alerts\Channels\LogAlertChannel;
+use Abirhossain\LaravelQueryWatchdog\Alerts\Channels\MailAlertChannel;
+use Abirhossain\LaravelQueryWatchdog\Alerts\Channels\SlackWebhookAlertChannel;
 
 class AlertDispatcher
 {
@@ -19,7 +19,7 @@ class AlertDispatcher
 
     public function dispatch(array $payload): void
     {
-        foreach ((array) config('query-sentinel.alerts.channels', ['log']) as $channelName) {
+        foreach ((array) config('query-watchdog.alerts.channels', ['log']) as $channelName) {
             $channelName = (string) $channelName;
             if (! isset($this->channelMap[$channelName])) {
                 continue;

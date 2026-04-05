@@ -1,6 +1,6 @@
 <?php
 
-namespace Abirhossain\LaravelQuerySentinel\Support;
+namespace Abirhossain\LaravelQueryWatchdog\Support;
 
 class FingerprintGenerator
 {

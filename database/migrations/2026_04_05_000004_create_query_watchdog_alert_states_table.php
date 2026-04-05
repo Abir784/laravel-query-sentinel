@@ -8,9 +8,9 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('query_sentinel_alert_states', function (Blueprint $table): void {
+        Schema::create('query_watchdog_alert_states', function (Blueprint $table): void {
             $table->id();
-            $table->foreignId('fingerprint_id')->constrained('query_sentinel_fingerprints')->cascadeOnDelete();
+            $table->foreignId('fingerprint_id')->constrained('query_watchdog_fingerprints')->cascadeOnDelete();
             $table->string('alert_type', 60);
             $table->timestamp('last_alert_at')->nullable();
             $table->timestamp('cooldown_until')->nullable();
@@ -27,6 +27,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('query_sentinel_alert_states');
+        Schema::dropIfExists('query_watchdog_alert_states');
     }
 };

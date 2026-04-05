@@ -1,6 +1,6 @@
 <?php
 
-namespace Abirhossain\LaravelQuerySentinel\Support;
+namespace Abirhossain\LaravelQueryWatchdog\Support;
 
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Http\Request;

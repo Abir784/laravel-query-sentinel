@@ -28,7 +28,7 @@
     },
     "autoload": {
         "psr-4": {
-            "Abirhossain\\LaravelQuerySentinel\\": "src/"
+            "Abirhossain\\LaravelQueryWatchdog\\": "src/"
         }
     },
     "autoload-dev": {
@@ -39,7 +39,7 @@
     "extra": {
         "laravel": {
             "providers": [
-                "Abirhossain\\LaravelQuerySentinel\\LaravelQuerySentinelServiceProvider"
+                "Abirhossain\\LaravelQueryWatchdog\\LaravelQueryWatchdogServiceProvider"
             ]
         }
     },

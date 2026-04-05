@@ -2,7 +2,7 @@
 
 namespace Tests;
 
-use Abirhossain\LaravelQuerySentinel\LaravelQuerySentinelServiceProvider;
+use Abirhossain\LaravelQueryWatchdog\LaravelQueryWatchdogServiceProvider;
 use Orchestra\Testbench\TestCase as Orchestra;
 
 abstract class TestCase extends Orchestra
@@ -16,16 +16,16 @@ abstract class TestCase extends Orchestra
             'prefix' => '',
         ]);
 
-        $app['config']->set('query-sentinel.enabled', true);
-        $app['config']->set('query-sentinel.dashboard.enabled', false);
-        $app['config']->set('query-sentinel.slow_query_ms', 1);
-        $app['config']->set('query-sentinel.sample_rate_normal_queries', 1.0);
+        $app['config']->set('query-watchdog.enabled', true);
+        $app['config']->set('query-watchdog.dashboard.enabled', false);
+        $app['config']->set('query-watchdog.slow_query_ms', 1);
+        $app['config']->set('query-watchdog.sample_rate_normal_queries', 1.0);
     }
 
     protected function getPackageProviders($app): array
     {
         return [
-            LaravelQuerySentinelServiceProvider::class,
+            LaravelQueryWatchdogServiceProvider::class,
         ];
     }
 

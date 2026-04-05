@@ -2,22 +2,22 @@
 
 namespace Tests\Feature;
 
-use Abirhossain\LaravelQuerySentinel\Models\QueryAlertState;
-use Abirhossain\LaravelQuerySentinel\Models\QueryEvent;
-use Abirhossain\LaravelQuerySentinel\Models\QueryFingerprint;
-use Abirhossain\LaravelQuerySentinel\Services\AlertEngine;
+use Abirhossain\LaravelQueryWatchdog\Models\QueryAlertState;
+use Abirhossain\LaravelQueryWatchdog\Models\QueryEvent;
+use Abirhossain\LaravelQueryWatchdog\Models\QueryFingerprint;
+use Abirhossain\LaravelQueryWatchdog\Services\AlertEngine;
 use Tests\TestCase;
 
 class UniquenessAlertsTest extends TestCase
 {
     public function test_it_detects_version_regression_alerts(): void
     {
-        config()->set('query-sentinel.alerts.enabled', true);
-        config()->set('query-sentinel.alerts.channels', ['log']);
-        config()->set('query-sentinel.alerts.minimum_samples', 3);
-        config()->set('query-sentinel.alerts.minimum_regression_ms', 1);
-        config()->set('query-sentinel.alerts.regression_multiplier', 1.5);
-        config()->set('query-sentinel.alerts.n_plus_one.enabled', false);
+        config()->set('query-watchdog.alerts.enabled', true);
+        config()->set('query-watchdog.alerts.channels', ['log']);
+        config()->set('query-watchdog.alerts.minimum_samples', 3);
+        config()->set('query-watchdog.alerts.minimum_regression_ms', 1);
+        config()->set('query-watchdog.alerts.regression_multiplier', 1.5);
+        config()->set('query-watchdog.alerts.n_plus_one.enabled', false);
 
         $fingerprint = QueryFingerprint::query()->create([
             'fingerprint_hash' => hash('sha256', 'fp-regression'),
@@ -76,7 +76,7 @@ class UniquenessAlertsTest extends TestCase
 
         app(AlertEngine::class)->evaluate($latest);
 
-        $this->assertDatabaseHas('query_sentinel_alert_states', [
+        $this->assertDatabaseHas('query_watchdog_alert_states', [
             'fingerprint_id' => $fingerprint->id,
             'alert_type' => 'version_regression',
         ]);
@@ -84,11 +84,11 @@ class UniquenessAlertsTest extends TestCase
 
     public function test_it_detects_n_plus_one_alerts(): void
     {
-        config()->set('query-sentinel.alerts.enabled', true);
-        config()->set('query-sentinel.alerts.channels', ['log']);
-        config()->set('query-sentinel.alerts.minimum_samples', 999);
-        config()->set('query-sentinel.alerts.n_plus_one.enabled', true);
-        config()->set('query-sentinel.alerts.n_plus_one.min_repetitions', 3);
+        config()->set('query-watchdog.alerts.enabled', true);
+        config()->set('query-watchdog.alerts.channels', ['log']);
+        config()->set('query-watchdog.alerts.minimum_samples', 999);
+        config()->set('query-watchdog.alerts.n_plus_one.enabled', true);
+        config()->set('query-watchdog.alerts.n_plus_one.min_repetitions', 3);
 
         $fingerprint = QueryFingerprint::query()->create([
             'fingerprint_hash' => hash('sha256', 'fp-nplusone'),
@@ -125,7 +125,7 @@ class UniquenessAlertsTest extends TestCase
 
         app(AlertEngine::class)->evaluate($lastEvent);
 
-        $this->assertDatabaseHas('query_sentinel_alert_states', [
+        $this->assertDatabaseHas('query_watchdog_alert_states', [
             'fingerprint_id' => $fingerprint->id,
             'alert_type' => 'n_plus_one',
         ]);

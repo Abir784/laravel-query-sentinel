@@ -1,14 +1,14 @@
 <?php
 
-namespace Abirhossain\LaravelQuerySentinel\Alerts\Channels;
+namespace Abirhossain\LaravelQueryWatchdog\Alerts\Channels;
 
-use Abirhossain\LaravelQuerySentinel\Alerts\AlertChannel;
+use Abirhossain\LaravelQueryWatchdog\Alerts\AlertChannel;
 use Illuminate\Support\Facades\Log;
 
 class LogAlertChannel implements AlertChannel
 {
     public function send(array $payload): void
     {
-        Log::warning('query-sentinel alert', $payload);
+        Log::warning('query-watchdog alert', $payload);
     }
 }

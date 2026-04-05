@@ -1,9 +1,9 @@
 <?php
 
-namespace Abirhossain\LaravelQuerySentinel\Http\Controllers;
+namespace Abirhossain\LaravelQueryWatchdog\Http\Controllers;
 
-use Abirhossain\LaravelQuerySentinel\Models\QueryAggregate;
-use Abirhossain\LaravelQuerySentinel\Models\QueryFingerprint;
+use Abirhossain\LaravelQueryWatchdog\Models\QueryAggregate;
+use Abirhossain\LaravelQueryWatchdog\Models\QueryFingerprint;
 use Illuminate\Routing\Controller;
 
 class DashboardController extends Controller
@@ -27,10 +27,10 @@ class DashboardController extends Controller
             ->limit(10)
             ->get();
 
-        return view('query-sentinel::dashboard.index', [
+        return view('query-watchdog::dashboard.index', [
             'topFingerprints' => $topFingerprints,
             'recentEvents' => $recentEvents,
-            'slowThreshold' => (int) config('query-sentinel.slow_query_ms', 200),
+            'slowThreshold' => (int) config('query-watchdog.slow_query_ms', 200),
         ]);
     }
 
@@ -47,7 +47,7 @@ class DashboardController extends Controller
             ->limit(120)
             ->get();
 
-        return view('query-sentinel::dashboard.show', [
+        return view('query-watchdog::dashboard.show', [
             'fingerprint' => $fingerprint,
             'events' => $events,
             'aggregates' => $aggregates,

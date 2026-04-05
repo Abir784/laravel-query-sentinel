@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('query_sentinel_fingerprints', function (Blueprint $table): void {
+        Schema::create('query_watchdog_fingerprints', function (Blueprint $table): void {
             $table->id();
             $table->string('fingerprint_hash', 64)->unique();
             $table->longText('canonical_sql');
@@ -24,6 +24,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('query_sentinel_fingerprints');
+        Schema::dropIfExists('query_watchdog_fingerprints');
     }
 };

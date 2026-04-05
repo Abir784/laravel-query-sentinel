@@ -24,7 +24,7 @@
 <body>
 <div class="wrap">
     <div class="panel">
-        <p><a href="{{ route('query-sentinel.dashboard') }}">Back to dashboard</a></p>
+        <p><a href="{{ route('query-watchdog.dashboard') }}">Back to dashboard</a></p>
         <h1>Fingerprint {{ substr($fingerprint->fingerprint_hash, 0, 20) }}</h1>
         <p><strong>Operation:</strong> {{ $fingerprint->operation_type }}</p>
         <p><code>{{ $fingerprint->canonical_sql }}</code></p>

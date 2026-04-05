@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Query Sentinel</title>
+    <title>Query Watchdog</title>
     <style>
         :root {
             --bg: #f7f9f2;
@@ -68,7 +68,7 @@
 <body>
 <div class="wrap">
     <div class="panel">
-        <h1>Query Sentinel</h1>
+        <h1>Query Watchdog</h1>
         <p class="meta">Slow threshold: <strong>{{ $slowThreshold }}ms</strong> | Last 24h high-p95 fingerprints</p>
     </div>
 
@@ -87,7 +87,7 @@
             @forelse($recentEvents as $fp)
                 @php($latest = $fp->events->first())
                 <tr>
-                    <td><a href="{{ route('query-sentinel.fingerprints.show', $fp->id) }}">{{ substr($fp->fingerprint_hash, 0, 16) }}</a></td>
+                    <td><a href="{{ route('query-watchdog.fingerprints.show', $fp->id) }}">{{ substr($fp->fingerprint_hash, 0, 16) }}</a></td>
                     <td>{{ optional($fp->last_seen_at)->diffForHumans() }}</td>
                     <td>{{ $latest ? number_format((float) $latest->duration_ms, 2).'ms' : '-' }}</td>
                     <td>{{ $latest?->route_name ?? $latest?->command_name ?? 'n/a' }}</td>
@@ -117,7 +117,7 @@
             @forelse($topFingerprints as $row)
                 <tr>
                     <td>
-                        <a href="{{ route('query-sentinel.fingerprints.show', $row->fingerprint_id) }}">
+                        <a href="{{ route('query-watchdog.fingerprints.show', $row->fingerprint_id) }}">
                             {{ substr(optional($row->fingerprint)->fingerprint_hash, 0, 16) }}
                         </a>
                         <div><code>{{ \Illuminate\Support\Str::limit(optional($row->fingerprint)->canonical_sql, 100) }}</code></div>

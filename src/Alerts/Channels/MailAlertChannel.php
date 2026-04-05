@@ -1,21 +1,21 @@
 <?php
 
-namespace Abirhossain\LaravelQuerySentinel\Alerts\Channels;
+namespace Abirhossain\LaravelQueryWatchdog\Alerts\Channels;
 
-use Abirhossain\LaravelQuerySentinel\Alerts\AlertChannel;
+use Abirhossain\LaravelQueryWatchdog\Alerts\AlertChannel;
 use Illuminate\Support\Facades\Mail;
 
 class MailAlertChannel implements AlertChannel
 {
     public function send(array $payload): void
     {
-        $to = (string) config('query-sentinel.alerts.mail_to', '');
+        $to = (string) config('query-watchdog.alerts.mail_to', '');
         if ($to === '') {
             return;
         }
 
         $subject = sprintf(
-            '[Query Sentinel] %s (%s)',
+            '[Query Watchdog] %s (%s)',
             strtoupper((string) ($payload['alert_type'] ?? 'alert')),
             (string) ($payload['fingerprint_hash'] ?? 'unknown')
         );

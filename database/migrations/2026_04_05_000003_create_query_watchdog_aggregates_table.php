@@ -8,9 +8,9 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('query_sentinel_aggregates', function (Blueprint $table): void {
+        Schema::create('query_watchdog_aggregates', function (Blueprint $table): void {
             $table->id();
-            $table->foreignId('fingerprint_id')->constrained('query_sentinel_fingerprints')->cascadeOnDelete();
+            $table->foreignId('fingerprint_id')->constrained('query_watchdog_fingerprints')->cascadeOnDelete();
             $table->timestamp('bucket_start_at');
             $table->unsignedInteger('count_total')->default(0);
             $table->unsignedInteger('count_slow')->default(0);
@@ -28,6 +28,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('query_sentinel_aggregates');
+        Schema::dropIfExists('query_watchdog_aggregates');
     }
 };

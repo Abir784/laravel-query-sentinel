@@ -1,6 +1,6 @@
 <?php
 
-namespace Abirhossain\LaravelQuerySentinel\Models;
+namespace Abirhossain\LaravelQueryWatchdog\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -9,7 +9,7 @@ class QueryAlertState extends Model
 {
     use HasFactory;
 
-    protected $table = 'query_sentinel_alert_states';
+    protected $table = 'query_watchdog_alert_states';
 
     protected $fillable = [
         'fingerprint_id',

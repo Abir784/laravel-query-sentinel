@@ -1,22 +1,22 @@
 <?php
 
-namespace Abirhossain\LaravelQuerySentinel\Console;
+namespace Abirhossain\LaravelQueryWatchdog\Console;
 
-use Abirhossain\LaravelQuerySentinel\Models\QueryAggregate;
-use Abirhossain\LaravelQuerySentinel\Models\QueryAlertState;
-use Abirhossain\LaravelQuerySentinel\Models\QueryEvent;
+use Abirhossain\LaravelQueryWatchdog\Models\QueryAggregate;
+use Abirhossain\LaravelQueryWatchdog\Models\QueryAlertState;
+use Abirhossain\LaravelQueryWatchdog\Models\QueryEvent;
 use Illuminate\Console\Command;
 
-class PruneQuerySentinelDataCommand extends Command
+class PruneQueryWatchdogDataCommand extends Command
 {
-    protected $signature = 'query-sentinel:prune';
+    protected $signature = 'query-watchdog:prune';
 
-    protected $description = 'Prune old query sentinel raw events and aggregate records.';
+    protected $description = 'Prune old query watchdog raw events and aggregate records.';
 
     public function handle(): int
     {
-        $rawRetention = (int) config('query-sentinel.raw_event_retention_days', 14);
-        $aggregateRetention = (int) config('query-sentinel.aggregate_retention_days', 90);
+        $rawRetention = (int) config('query-watchdog.raw_event_retention_days', 14);
+        $aggregateRetention = (int) config('query-watchdog.aggregate_retention_days', 90);
 
         $rawDeleted = QueryEvent::query()
             ->where('occurred_at', '<', now()->subDays($rawRetention))

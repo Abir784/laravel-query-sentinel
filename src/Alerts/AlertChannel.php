@@ -1,6 +1,6 @@
 <?php
 
-namespace Abirhossain\LaravelQuerySentinel\Alerts;
+namespace Abirhossain\LaravelQueryWatchdog\Alerts;
 
 interface AlertChannel
 {

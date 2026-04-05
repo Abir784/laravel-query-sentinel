@@ -1,14 +1,14 @@
 <?php
 
-namespace Abirhossain\LaravelQuerySentinel\Listeners;
+namespace Abirhossain\LaravelQueryWatchdog\Listeners;
 
-use Abirhossain\LaravelQuerySentinel\Models\QueryEvent;
-use Abirhossain\LaravelQuerySentinel\Models\QueryFingerprint;
-use Abirhossain\LaravelQuerySentinel\Services\AggregateWriter;
-use Abirhossain\LaravelQuerySentinel\Services\AlertEngine;
-use Abirhossain\LaravelQuerySentinel\Support\ContextResolver;
-use Abirhossain\LaravelQuerySentinel\Support\FingerprintGenerator;
-use Abirhossain\LaravelQuerySentinel\Support\SqlNormalizer;
+use Abirhossain\LaravelQueryWatchdog\Models\QueryEvent;
+use Abirhossain\LaravelQueryWatchdog\Models\QueryFingerprint;
+use Abirhossain\LaravelQueryWatchdog\Services\AggregateWriter;
+use Abirhossain\LaravelQueryWatchdog\Services\AlertEngine;
+use Abirhossain\LaravelQueryWatchdog\Support\ContextResolver;
+use Abirhossain\LaravelQueryWatchdog\Support\FingerprintGenerator;
+use Abirhossain\LaravelQueryWatchdog\Support\SqlNormalizer;
 use Carbon\CarbonImmutable;
 use Throwable;
 use Illuminate\Database\Events\QueryExecuted;
@@ -83,7 +83,7 @@ class CaptureQueryExecuted
             $this->aggregateWriter->updateFor(
                 $fingerprint->id,
                 $bucketStart,
-                (int) config('query-sentinel.slow_query_ms', 200)
+                (int) config('query-watchdog.slow_query_ms', 200)
             );
 
             $this->alertEngine->evaluate($recordedEvent);
@@ -103,9 +103,9 @@ class CaptureQueryExecuted
 
         $checking = true;
 
-        $ready = Schema::hasTable('query_sentinel_fingerprints')
-            && Schema::hasTable('query_sentinel_events')
-            && Schema::hasTable('query_sentinel_aggregates');
+        $ready = Schema::hasTable('query_watchdog_fingerprints')
+            && Schema::hasTable('query_watchdog_events')
+            && Schema::hasTable('query_watchdog_aggregates');
 
         $checking = false;
 
@@ -114,37 +114,37 @@ class CaptureQueryExecuted
 
     private function shouldCapture(QueryExecuted $event): bool
     {
-        if (! (bool) config('query-sentinel.enabled', true)) {
+        if (! (bool) config('query-watchdog.enabled', true)) {
             return false;
         }
 
         $normalized = strtolower($event->sql);
-        if (str_contains($normalized, 'query_sentinel_events')
-            || str_contains($normalized, 'query_sentinel_fingerprints')
-            || str_contains($normalized, 'query_sentinel_aggregates')
-            || str_contains($normalized, 'query_sentinel_alert_states')) {
+        if (str_contains($normalized, 'query_watchdog_events')
+            || str_contains($normalized, 'query_watchdog_fingerprints')
+            || str_contains($normalized, 'query_watchdog_aggregates')
+            || str_contains($normalized, 'query_watchdog_alert_states')) {
             return false;
         }
 
         $routeName = (string) request()?->route()?->getName();
 
-        // Never capture queries generated while rendering Query Sentinel itself.
-        if ($routeName !== '' && Str::is('query-sentinel*', $routeName)) {
+        // Never capture queries generated while rendering Query Watchdog itself.
+        if ($routeName !== '' && Str::is('query-watchdog*', $routeName)) {
             return false;
         }
 
-        foreach ((array) config('query-sentinel.exclude_route_patterns', []) as $pattern) {
+        foreach ((array) config('query-watchdog.exclude_route_patterns', []) as $pattern) {
             if ($routeName !== '' && Str::is((string) $pattern, $routeName)) {
                 return false;
             }
         }
 
-        if (in_array($event->connectionName, (array) config('query-sentinel.exclude_connections', []), true)) {
+        if (in_array($event->connectionName, (array) config('query-watchdog.exclude_connections', []), true)) {
             return false;
         }
 
-        $slowMs = (int) config('query-sentinel.slow_query_ms', 200);
-        $sampleRate = (float) config('query-sentinel.sample_rate_normal_queries', 0.02);
+        $slowMs = (int) config('query-watchdog.slow_query_ms', 200);
+        $sampleRate = (float) config('query-watchdog.sample_rate_normal_queries', 0.02);
 
         if ($event->time >= $slowMs) {
             return true;

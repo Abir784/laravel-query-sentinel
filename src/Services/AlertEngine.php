@@ -1,13 +1,13 @@
 <?php
 
-namespace Abirhossain\LaravelQuerySentinel\Services;
+namespace Abirhossain\LaravelQueryWatchdog\Services;
 
-use Abirhossain\LaravelQuerySentinel\Alerts\AlertDispatcher;
-use Abirhossain\LaravelQuerySentinel\Models\QueryAggregate;
-use Abirhossain\LaravelQuerySentinel\Models\QueryAlertState;
-use Abirhossain\LaravelQuerySentinel\Models\QueryEvent;
-use Abirhossain\LaravelQuerySentinel\Models\QueryFingerprint;
-use Abirhossain\LaravelQuerySentinel\Support\PercentileCalculator;
+use Abirhossain\LaravelQueryWatchdog\Alerts\AlertDispatcher;
+use Abirhossain\LaravelQueryWatchdog\Models\QueryAggregate;
+use Abirhossain\LaravelQueryWatchdog\Models\QueryAlertState;
+use Abirhossain\LaravelQueryWatchdog\Models\QueryEvent;
+use Abirhossain\LaravelQueryWatchdog\Models\QueryFingerprint;
+use Abirhossain\LaravelQueryWatchdog\Support\PercentileCalculator;
 
 class AlertEngine
 {
@@ -19,7 +19,7 @@ class AlertEngine
 
     public function evaluate(QueryEvent $event): void
     {
-        if (! (bool) config('query-sentinel.alerts.enabled', false)) {
+        if (! (bool) config('query-watchdog.alerts.enabled', false)) {
             return;
         }
 
@@ -35,9 +35,9 @@ class AlertEngine
 
     private function evaluateSlowP95(QueryEvent $event, QueryFingerprint $fingerprint): void
     {
-        $windowMinutes = (int) config('query-sentinel.alerts.analysis_window_minutes', 60);
-        $minSamples = (int) config('query-sentinel.alerts.minimum_samples', 20);
-        $slowThreshold = (int) config('query-sentinel.slow_query_ms', 200);
+        $windowMinutes = (int) config('query-watchdog.alerts.analysis_window_minutes', 60);
+        $minSamples = (int) config('query-watchdog.alerts.minimum_samples', 20);
+        $slowThreshold = (int) config('query-watchdog.slow_query_ms', 200);
 
         $latestBuckets = QueryAggregate::query()
             ->where('fingerprint_id', $fingerprint->id)
@@ -66,10 +66,10 @@ class AlertEngine
     private function evaluateRegressionByVersion(QueryEvent $event, QueryFingerprint $fingerprint): void
     {
         $version = (string) ($event->app_version ?: 'unknown');
-        $minimumRegression = (int) config('query-sentinel.alerts.minimum_regression_ms', 150);
-        $multiplier = (float) config('query-sentinel.alerts.regression_multiplier', 2.0);
-        $historyDays = (int) config('query-sentinel.alerts.regression_history_days', 14);
-        $minSamples = (int) config('query-sentinel.alerts.minimum_samples', 20);
+        $minimumRegression = (int) config('query-watchdog.alerts.minimum_regression_ms', 150);
+        $multiplier = (float) config('query-watchdog.alerts.regression_multiplier', 2.0);
+        $historyDays = (int) config('query-watchdog.alerts.regression_history_days', 14);
+        $minSamples = (int) config('query-watchdog.alerts.minimum_samples', 20);
 
         $currentDurations = QueryEvent::query()
             ->where('fingerprint_id', $fingerprint->id)
@@ -121,7 +121,7 @@ class AlertEngine
 
     private function evaluateNPlusOne(QueryEvent $event, QueryFingerprint $fingerprint): void
     {
-        if (! (bool) config('query-sentinel.alerts.n_plus_one.enabled', true)) {
+        if (! (bool) config('query-watchdog.alerts.n_plus_one.enabled', true)) {
             return;
         }
 
@@ -130,7 +130,7 @@ class AlertEngine
             return;
         }
 
-        $minRepetitions = (int) config('query-sentinel.alerts.n_plus_one.min_repetitions', 12);
+        $minRepetitions = (int) config('query-watchdog.alerts.n_plus_one.min_repetitions', 12);
         $repetitions = QueryEvent::query()
             ->where('request_id', $requestId)
             ->where('fingerprint_id', $fingerprint->id)
@@ -167,7 +167,7 @@ class AlertEngine
             return;
         }
 
-        $cooldownUntil = now()->addMinutes((int) config('query-sentinel.alerts.cooldown_minutes', 30));
+        $cooldownUntil = now()->addMinutes((int) config('query-watchdog.alerts.cooldown_minutes', 30));
 
         $state->fill([
             'last_alert_at' => now(),

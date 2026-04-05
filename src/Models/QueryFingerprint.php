@@ -1,6 +1,6 @@
 <?php
 
-namespace Abirhossain\LaravelQuerySentinel\Models;
+namespace Abirhossain\LaravelQueryWatchdog\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -10,7 +10,7 @@ class QueryFingerprint extends Model
 {
     use HasFactory;
 
-    protected $table = 'query_sentinel_fingerprints';
+    protected $table = 'query_watchdog_fingerprints';
 
     protected $fillable = [
         'fingerprint_hash',

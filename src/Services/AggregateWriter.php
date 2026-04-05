@@ -1,10 +1,10 @@
 <?php
 
-namespace Abirhossain\LaravelQuerySentinel\Services;
+namespace Abirhossain\LaravelQueryWatchdog\Services;
 
-use Abirhossain\LaravelQuerySentinel\Models\QueryAggregate;
-use Abirhossain\LaravelQuerySentinel\Models\QueryEvent;
-use Abirhossain\LaravelQuerySentinel\Support\PercentileCalculator;
+use Abirhossain\LaravelQueryWatchdog\Models\QueryAggregate;
+use Abirhossain\LaravelQueryWatchdog\Models\QueryEvent;
+use Abirhossain\LaravelQueryWatchdog\Support\PercentileCalculator;
 use Carbon\CarbonImmutable;
 
 class AggregateWriter

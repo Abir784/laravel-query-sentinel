@@ -8,9 +8,9 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('query_sentinel_events', function (Blueprint $table): void {
+        Schema::create('query_watchdog_events', function (Blueprint $table): void {
             $table->id();
-            $table->foreignId('fingerprint_id')->constrained('query_sentinel_fingerprints')->cascadeOnDelete();
+            $table->foreignId('fingerprint_id')->constrained('query_watchdog_fingerprints')->cascadeOnDelete();
             $table->longText('sql_normalized');
             $table->text('sql_raw_truncated')->nullable();
             $table->double('duration_ms');
@@ -35,6 +35,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('query_sentinel_events');
+        Schema::dropIfExists('query_watchdog_events');
     }
 };
