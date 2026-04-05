@@ -16,7 +16,7 @@
 ## Installation
 
 ```bash
-composer require abirhossain/laravel-query-sentinel
+composer require abirhossain/laravel-query-watchdog
 ```
 
 ```bash

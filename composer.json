@@ -1,5 +1,5 @@
 {
-    "name": "abirhossain/laravel-query-sentinel",
+    "name": "abirhossain/laravel-query-watchdog",
     "description": "Production-safe Laravel query performance monitor with fingerprinting, aggregation, alerts, and dashboard insights.",
     "type": "library",
     "license": "MIT",
